@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useShopStore } from '../store/shopStore'
 import { PageHeader, Field, Card, SaveToast } from './AdminUI'
+import ImageUploader from './ImageUploader'
 
 export default function AboutEditor() {
   const about = useShopStore((s) => s.about)
@@ -100,21 +101,9 @@ export default function AboutEditor() {
           </label>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           {(about.aboutSlider || []).map((url, i) => (
-            <div key={i} className="flex gap-2">
-              <input
-                className="luxe-input flex-1"
-                value={url}
-                placeholder="https://..."
-                onChange={(e) => {
-                  const next = [...(about.aboutSlider || [])]
-                  next[i] = e.target.value
-                  updateAboutSlider(next)
-                  setSaved(true)
-                  setTimeout(() => setSaved(false), 1500)
-                }}
-              />
+            <div key={i} className="relative border border-gold-deep/20 p-3">
               <button
                 onClick={() => {
                   const next = (about.aboutSlider || []).filter((_, j) => j !== i)
@@ -122,11 +111,22 @@ export default function AboutEditor() {
                   setSaved(true)
                   setTimeout(() => setSaved(false), 1500)
                 }}
-                className="px-3 border border-red-400/30 text-red-400/70 hover:border-red-400 hover:text-red-400 transition text-sm"
+                className="absolute top-2 right-2 px-2 py-1 border border-red-400/30 text-red-400/70 hover:border-red-400 hover:text-red-400 transition text-xs eyebrow z-10"
                 aria-label="Remove image"
               >
-                ✕
+                Remove
               </button>
+              <ImageUploader
+                value={url}
+                onChange={(v) => {
+                  const next = [...(about.aboutSlider || [])]
+                  next[i] = v
+                  updateAboutSlider(next)
+                  setSaved(true)
+                  setTimeout(() => setSaved(false), 1500)
+                }}
+                aspectClass="aspect-[16/9]"
+              />
             </div>
           ))}
         </div>

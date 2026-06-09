@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Plus, Trash2, Edit3 } from 'lucide-react'
 import { useShopStore } from '../store/shopStore'
 import { PageHeader, Field, Card, Toggle, SaveToast } from './AdminUI'
+import ImageUploader from './ImageUploader'
 
 export default function CategoriesManager() {
   const categories = useShopStore((s) => s.categories)
@@ -32,21 +33,20 @@ export default function CategoriesManager() {
 
       <Card className="mb-6">
         <h3 className="eyebrow mb-5">Add New Category</h3>
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] gap-3">
+        <div className="space-y-3">
           <input
-            className="luxe-input"
+            className="luxe-input w-full"
             placeholder="Name (e.g. Earrings)"
             value={newCat.name}
             onChange={(e) => setNewCat({ ...newCat, name: e.target.value })}
           />
-          <input
-            className="luxe-input"
-            placeholder="Image URL"
+          <ImageUploader
             value={newCat.image}
-            onChange={(e) => setNewCat({ ...newCat, image: e.target.value })}
+            onChange={(v) => setNewCat({ ...newCat, image: v })}
+            aspectClass="aspect-[3/1]"
           />
           <button onClick={add} className="btn-gold inline-flex items-center gap-2">
-            <Plus size={14} /> Add
+            <Plus size={14} /> Add Category
           </button>
         </div>
       </Card>
@@ -69,14 +69,14 @@ export default function CategoriesManager() {
                     }}
                   />
                 </Field>
-                <Field label="Image URL">
-                  <input
-                    className="luxe-input"
+                <Field label="Image">
+                  <ImageUploader
                     value={cat.image}
-                    onChange={(e) => {
-                      updateCategory(cat.id, { image: e.target.value })
+                    onChange={(v) => {
+                      updateCategory(cat.id, { image: v })
                       flash()
                     }}
+                    aspectClass="aspect-[3/2]"
                   />
                 </Field>
                 <div className="flex items-center gap-3 mt-3">

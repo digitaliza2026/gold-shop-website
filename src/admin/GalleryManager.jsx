@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { useShopStore } from '../store/shopStore'
 import { PageHeader, Field, Card, SaveToast } from './AdminUI'
+import ImageUploader from './ImageUploader'
 
 export default function GalleryManager() {
   const gallery = useShopStore((s) => s.gallery)
@@ -48,17 +49,24 @@ export default function GalleryManager() {
 
       <Card className="mb-6">
         <h3 className="eyebrow mb-4">Add Image</h3>
-        <div className="flex gap-3">
-          <input
-            className="luxe-input"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://image-url..."
-          />
-          <button onClick={add} className="btn-gold inline-flex items-center gap-2">
-            <Plus size={14} /> Add
+        <ImageUploader
+          value={url}
+          onChange={(v) => {
+            if (v?.startsWith('data:')) {
+              addGalleryImage(v)
+              setUrl('')
+              flash()
+            } else {
+              setUrl(v)
+            }
+          }}
+          aspectClass="aspect-[2/1]"
+        />
+        {url && !url.startsWith('data:') && (
+          <button onClick={add} className="btn-gold inline-flex items-center gap-2 mt-3">
+            <Plus size={14} /> Add URL
           </button>
-        </div>
+        )}
       </Card>
 
       <Card>

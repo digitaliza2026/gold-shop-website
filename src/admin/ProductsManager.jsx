@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Edit3, Trash2, Star, X, Save, Search } from 'lucide-react'
 import { useShopStore } from '../store/shopStore'
 import { PageHeader, Field, Card, Toggle, SaveToast } from './AdminUI'
+import ImageUploader from './ImageUploader'
 
 const MATERIALS = ['18K', '22K', 'Platinum', 'Diamond']
 
@@ -246,22 +247,22 @@ export default function ProductsManager() {
                 />
               </Field>
 
-              <Field label="Images (up to 5)" hint="Paste image URLs">
-                <div className="space-y-2">
+              <Field label="Images (up to 5)" hint="Upload files or paste URLs">
+                <div className="space-y-3">
                   {form.images.map((img, i) => (
-                    <div key={i} className="flex gap-2">
-                      <input
-                        className="luxe-input"
-                        value={img}
-                        onChange={(e) => updateImageAt(i, e.target.value)}
-                        placeholder="https://..."
-                      />
+                    <div key={i} className="relative border border-gold-deep/20 p-3">
                       <button
+                        type="button"
                         onClick={() => removeImage(i)}
-                        className="px-3 border border-red-400/30 text-red-400/80 hover:border-red-400"
+                        className="absolute top-2 right-2 px-2 py-1 border border-red-400/30 text-red-400/80 hover:border-red-400 text-xs eyebrow z-10"
                       >
-                        <Trash2 size={14} />
+                        Remove
                       </button>
+                      <ImageUploader
+                        value={img}
+                        onChange={(v) => updateImageAt(i, v)}
+                        aspectClass="aspect-square"
+                      />
                     </div>
                   ))}
                   {form.images.length < 5 && (

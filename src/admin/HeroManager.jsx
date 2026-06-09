@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useShopStore } from '../store/shopStore'
 import { PageHeader, Field, Card, Toggle, SaveToast } from './AdminUI'
+import ImageUploader from './ImageUploader'
 
 export default function HeroManager() {
   const hero = useShopStore((s) => s.hero)
@@ -56,12 +57,10 @@ export default function HeroManager() {
           </Field>
         </div>
 
-        <Field label="Background Image URL (optional)" hint="Will appear faintly behind the hero text">
-          <input
-            className="luxe-input"
+        <Field label="Background Image (optional)" hint="Will appear faintly behind the hero text — upload a file or paste a URL">
+          <ImageUploader
             value={hero.backgroundImage}
-            onChange={(e) => set('backgroundImage', e.target.value)}
-            placeholder="https://..."
+            onChange={(v) => set('backgroundImage', v)}
           />
         </Field>
       </Card>
