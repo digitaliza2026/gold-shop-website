@@ -39,8 +39,8 @@ export default function Home() {
         {/* Particles */}
         {appearance.showParticles && hero.showParticles && <ParticleField density={70} />}
 
-        {/* Spacer that clears the fixed header (navbar + marquee ≈ 136px) */}
-        <div className="h-36 flex-shrink-0" />
+        {/* Spacer — clears fixed header + breathing room */}
+        <div className="h-52 flex-shrink-0" />
 
         {/* Content — vertically centered in the remaining space */}
         <div className="flex-1 flex items-center justify-center">
