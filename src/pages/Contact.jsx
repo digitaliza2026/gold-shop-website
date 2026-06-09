@@ -19,7 +19,7 @@ export default function Contact() {
   }
 
   return (
-    <div className="pt-32 pb-20 px-6">
+    <div className="pt-36 pb-20 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Title */}
         <motion.div

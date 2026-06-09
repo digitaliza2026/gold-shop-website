@@ -24,7 +24,7 @@ export default function About() {
   }, [showSlider, paused, slider.length])
 
   return (
-    <div className="pt-32 pb-20 px-6">
+    <div className="pt-36 pb-20 px-6">
       <div className="max-w-5xl mx-auto">
         {/* Title */}
         <motion.div

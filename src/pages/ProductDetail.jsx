@@ -16,7 +16,7 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="pt-32 px-6 text-center min-h-screen">
+      <div className="pt-36 px-6 text-center min-h-screen">
         <p className="font-display text-3xl gold-text italic mb-4">Piece not found</p>
         <button
           onClick={() => navigate('/products')}
@@ -34,7 +34,7 @@ export default function ProductDetail() {
   )}`
 
   return (
-    <div className="pt-28 pb-20 px-6">
+    <div className="pt-36 pb-20 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Back */}
         <Link

@@ -35,8 +35,10 @@ function ScrollToTop() {
 function PublicLayout({ children }) {
   return (
     <>
-      <Navbar />
-      <Marquee />
+      <div className="fixed top-0 left-0 right-0 z-50 flex flex-col">
+        <Navbar />
+        <Marquee />
+      </div>
       <main>{children}</main>
       <Footer />
       <WhatsAppButton />
