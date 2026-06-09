@@ -40,7 +40,7 @@ export default function Products() {
   const hasMore = filtered.length > visibleCount
 
   return (
-    <div className="pt-36 pb-20 px-6">
+    <div className="pt-44 pb-20 px-6">
       <div className="max-w-7xl mx-auto">
         <SectionTitle
           eyebrow="The Collection"

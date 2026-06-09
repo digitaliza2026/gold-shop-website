@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <div>
       {/* ─────────── HERO ─────────── */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex flex-col overflow-hidden">
         {/* Background image (optional) */}
         {hero.backgroundImage && (
           <div className="absolute inset-0">
@@ -39,68 +39,73 @@ export default function Home() {
         {/* Particles */}
         {appearance.showParticles && hero.showParticles && <ParticleField density={70} />}
 
-        {/* Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex items-center justify-center gap-4 mb-8"
-          >
-            <span className="w-12 h-px bg-gold-main" />
-            <span className="eyebrow">Est. 1987 · Fes, Morocco</span>
-            <span className="w-12 h-px bg-gold-main" />
-          </motion.div>
+        {/* Spacer that clears the fixed header (navbar + marquee ≈ 136px) */}
+        <div className="h-36 flex-shrink-0" />
 
-          {/* Headline */}
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[1.05] mb-8">
-            {hero.headline.split(' ').map((word, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.2 + i * 0.12, ease: 'easeOut' }}
-                className="inline-block mr-3 gold-text italic"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </h1>
+        {/* Content — vertically centered in the remaining space */}
+        <div className="flex-1 flex items-center justify-center">
+          <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            {/* Eyebrow */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="flex items-center justify-center gap-4 mb-8"
+            >
+              <span className="w-12 h-px bg-gold-main" />
+              <span className="eyebrow">Est. 1987 · Fes, Morocco</span>
+              <span className="w-12 h-px bg-gold-main" />
+            </motion.div>
 
-          {/* Sub */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="text-cream/70 text-base md:text-lg max-w-2xl mx-auto mb-12 leading-relaxed"
-          >
-            {hero.subheadline}
-          </motion.p>
+            {/* Headline */}
+            <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[1.05] mb-8">
+              {hero.headline.split(' ').map((word, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.2 + i * 0.12, ease: 'easeOut' }}
+                  className="inline-block mr-3 gold-text italic"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </h1>
 
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.5 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-5"
-          >
-            <Link to={hero.ctaLink} className="btn-gold inline-flex items-center gap-3">
-              {hero.ctaText}
-              <ArrowRight size={14} />
-            </Link>
-            <Link to="/about" className="btn-outline-gold">
-              Our Story
-            </Link>
-          </motion.div>
+            {/* Sub */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 1.2 }}
+              className="text-cream/70 text-base md:text-lg max-w-2xl mx-auto mb-12 leading-relaxed"
+            >
+              {hero.subheadline}
+            </motion.p>
+
+            {/* CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.5 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-5"
+            >
+              <Link to={hero.ctaLink} className="btn-gold inline-flex items-center gap-3">
+                {hero.ctaText}
+                <ArrowRight size={14} />
+              </Link>
+              <Link to="/about" className="btn-outline-gold">
+                Our Story
+              </Link>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Scroll indicator */}
+        {/* Scroll indicator — flex child, always at bottom of hero, never overlaps next section */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="relative z-10 flex-shrink-0 pb-10 flex flex-col items-center gap-2"
         >
           <span className="eyebrow text-[0.6rem] text-gold-deep/70">Scroll</span>
           <div className="w-px h-12 bg-gradient-to-b from-gold-main to-transparent animate-gold-pulse" />
