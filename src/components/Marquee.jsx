@@ -8,7 +8,7 @@ export default function Marquee() {
   const doubled = [...items, ...items]
 
   return (
-    <div className="relative w-full overflow-hidden bg-ink-card border-y border-gold-deep/20 py-4">
+    <div className="relative w-full overflow-hidden bg-[#0F0F0F] border-b border-gold-deep/20 py-4 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4)]">
       <div className="flex animate-marquee whitespace-nowrap">
         {doubled.map((item, i) => (
           <div key={i} className="flex items-center mx-8 flex-shrink-0">

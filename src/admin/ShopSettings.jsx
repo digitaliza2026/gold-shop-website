@@ -148,6 +148,14 @@ export default function ShopSettings() {
             onChange={(e) => set('tiktok', e.target.value)}
           />
         </Field>
+        <Field label="Google Maps URL" hint="Direct link to your Google Maps location (used in the social speed-dial)">
+          <input
+            className="luxe-input"
+            value={shop.mapsUrl || ''}
+            onChange={(e) => set('mapsUrl', e.target.value)}
+            placeholder="https://maps.google.com/?q=..."
+          />
+        </Field>
         <Field label="Google Maps Embed Code" hint="Paste the iframe code from Google Maps share">
           <textarea
             className="luxe-input"

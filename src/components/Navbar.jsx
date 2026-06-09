@@ -28,9 +28,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-[#C9A84C]/40 ${
         scrolled
-          ? 'bg-ink-rich/85 backdrop-blur-lg border-b border-gold-deep/20 py-3'
+          ? 'bg-ink-rich/85 backdrop-blur-lg py-3'
           : 'bg-transparent py-6'
       }`}
     >
@@ -77,12 +77,6 @@ export default function Navbar() {
 
         {/* Right cluster */}
         <div className="flex items-center gap-4">
-          <Link
-            to="/admin"
-            className="hidden md:inline-block text-[0.65rem] eyebrow text-gold-deep/60 hover:text-gold-light transition"
-          >
-            Admin
-          </Link>
           <button
             className="md:hidden text-gold-light"
             onClick={() => setOpen(!open)}
@@ -116,9 +110,6 @@ export default function Navbar() {
                   {n.label}
                 </NavLink>
               ))}
-              <Link to="/admin" className="eyebrow text-sm text-gold-deep/70">
-                Admin Panel
-              </Link>
             </nav>
           </motion.div>
         )}

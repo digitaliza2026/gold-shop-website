@@ -6,6 +6,8 @@ export default function AboutEditor() {
   const about = useShopStore((s) => s.about)
   const updateAbout = useShopStore((s) => s.updateAbout)
   const updateStat = useShopStore((s) => s.updateStat)
+  const updateAboutSlider = useShopStore((s) => s.updateAboutSlider)
+  const toggleAboutSlider = useShopStore((s) => s.toggleAboutSlider)
   const [saved, setSaved] = useState(false)
 
   const set = (k, v) => {
@@ -78,6 +80,65 @@ export default function AboutEditor() {
             </div>
           ))}
         </div>
+      </Card>
+
+      <Card className="mt-6">
+        <div className="flex items-center justify-between mb-5">
+          <h3 className="eyebrow">Image Slider</h3>
+          <label className="flex items-center gap-2 cursor-pointer select-none">
+            <span className="text-xs text-cream/60">Show slider</span>
+            <input
+              type="checkbox"
+              checked={about.showAboutSlider !== false}
+              onChange={(e) => {
+                toggleAboutSlider(e.target.checked)
+                setSaved(true)
+                setTimeout(() => setSaved(false), 1500)
+              }}
+              className="accent-gold-main w-4 h-4"
+            />
+          </label>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          {(about.aboutSlider || []).map((url, i) => (
+            <div key={i} className="flex gap-2">
+              <input
+                className="luxe-input flex-1"
+                value={url}
+                placeholder="https://..."
+                onChange={(e) => {
+                  const next = [...(about.aboutSlider || [])]
+                  next[i] = e.target.value
+                  updateAboutSlider(next)
+                  setSaved(true)
+                  setTimeout(() => setSaved(false), 1500)
+                }}
+              />
+              <button
+                onClick={() => {
+                  const next = (about.aboutSlider || []).filter((_, j) => j !== i)
+                  updateAboutSlider(next)
+                  setSaved(true)
+                  setTimeout(() => setSaved(false), 1500)
+                }}
+                className="px-3 border border-red-400/30 text-red-400/70 hover:border-red-400 hover:text-red-400 transition text-sm"
+                aria-label="Remove image"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={() => {
+            updateAboutSlider([...(about.aboutSlider || []), ''])
+          }}
+          className="btn-outline-gold text-xs mt-4"
+        >
+          + Add Image
+        </button>
       </Card>
 
       <SaveToast visible={saved} />

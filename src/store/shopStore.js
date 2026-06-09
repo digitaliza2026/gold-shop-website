@@ -19,7 +19,8 @@ const DEFAULT_DATA = {
     instagram: 'https://instagram.com',
     facebook: 'https://facebook.com',
     tiktok: 'https://tiktok.com',
-    mapsEmbed: ''
+    mapsEmbed: '',
+    mapsUrl: 'https://maps.google.com/?q=Fes,Morocco'
   },
 
   // ─── Hero ───
@@ -284,6 +285,13 @@ const DEFAULT_DATA = {
       { label: 'Pieces Crafted', value: 12400 },
       { label: 'Master Jewellers', value: 11 },
       { label: 'Countries Shipped', value: 47 }
+    ],
+    showAboutSlider: true,
+    aboutSlider: [
+      'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=1400&q=80',
+      'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1400&q=80',
+      'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1400&q=80',
+      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1400&q=80'
     ]
   },
 
@@ -377,6 +385,10 @@ export const useShopStore = create(
 
       // ── About ──
       updateAbout: (patch) => set((s) => ({ about: { ...s.about, ...patch } })),
+      updateAboutSlider: (images) =>
+        set((s) => ({ about: { ...s.about, aboutSlider: images } })),
+      toggleAboutSlider: (bool) =>
+        set((s) => ({ about: { ...s.about, showAboutSlider: bool } })),
       updateStat: (idx, patch) =>
         set((s) => ({
           about: {

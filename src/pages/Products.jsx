@@ -17,10 +17,15 @@ export default function Products() {
   const [material, setMaterial] = useState('All')
   const [maxPrice, setMaxPrice] = useState(15000)
   const [showFilters, setShowFilters] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(5)
 
   useEffect(() => {
     setCategory(searchParams.get('category') || 'all')
   }, [searchParams])
+
+  useEffect(() => {
+    setVisibleCount(5)
+  }, [category, material, maxPrice])
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
@@ -30,6 +35,9 @@ export default function Products() {
       return p.inStock
     })
   }, [products, category, material, maxPrice])
+
+  const visibleProducts = filtered.slice(0, visibleCount)
+  const hasMore = filtered.length > visibleCount
 
   return (
     <div className="pt-32 pb-20 px-6">
@@ -149,8 +157,15 @@ export default function Products() {
               transition={{ duration: 0.4 }}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
             >
-              {filtered.map((p, i) => (
-                <ProductCard key={p.id} product={p} index={i} />
+              {visibleProducts.map((p, i) => (
+                <motion.div
+                  key={p.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                >
+                  <ProductCard product={p} index={i} />
+                </motion.div>
               ))}
             </motion.div>
           ) : (
@@ -168,6 +183,18 @@ export default function Products() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Show More */}
+        {hasMore && (
+          <div className="flex justify-center mt-12">
+            <button
+              onClick={() => setVisibleCount((c) => c + 5)}
+              className="eyebrow text-[0.7rem] px-8 py-3 border border-gold-main text-gold-light hover:bg-gold-main/10 transition-all duration-300"
+            >
+              Show More
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

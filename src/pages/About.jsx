@@ -1,10 +1,27 @@
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useShopStore } from '../store/shopStore'
 import CountUp from '../components/CountUp'
 
 export default function About() {
   const about = useShopStore((s) => s.about)
   const shop = useShopStore((s) => s.shop)
+
+  const slider = about.aboutSlider || []
+  const showSlider = about.showAboutSlider !== false && slider.length > 0
+  const [current, setCurrent] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (current >= slider.length && slider.length > 0) setCurrent(0)
+  }, [slider.length])
+
+  useEffect(() => {
+    if (!showSlider || paused) return
+    const id = setInterval(() => setCurrent((c) => (c + 1) % slider.length), 4000)
+    return () => clearInterval(id)
+  }, [showSlider, paused, slider.length])
 
   return (
     <div className="pt-32 pb-20 px-6">
@@ -49,6 +66,66 @@ export default function About() {
             </p>
           </motion.div>
         </div>
+
+        {/* Image Slider */}
+        {showSlider && (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="mb-24 relative w-full overflow-hidden border border-gold-deep/40 shadow-[0_0_24px_rgba(201,168,76,0.15)]"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <div className="aspect-video w-full relative">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={current}
+                  src={slider[current]}
+                  alt={`Atelier slide ${current + 1}`}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                />
+              </AnimatePresence>
+
+              {/* Prev */}
+              <button
+                onClick={() => setCurrent((c) => (c - 1 + slider.length) % slider.length)}
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 border border-gold-deep/50 text-gold-light flex items-center justify-center hover:bg-black/70 transition-all duration-200"
+                aria-label="Previous slide"
+              >
+                <ChevronLeft size={20} />
+              </button>
+
+              {/* Next */}
+              <button
+                onClick={() => setCurrent((c) => (c + 1) % slider.length)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 border border-gold-deep/50 text-gold-light flex items-center justify-center hover:bg-black/70 transition-all duration-200"
+                aria-label="Next slide"
+              >
+                <ChevronRight size={20} />
+              </button>
+
+              {/* Dots */}
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                {slider.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrent(i)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      i === current ? 'w-5 bg-gold-main' : 'w-2 bg-gold-deep/50'
+                    }`}
+                    aria-label={`Go to slide ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
 
         {/* Stats */}
         <div className="relative py-20 border-y border-gold-deep/20">
